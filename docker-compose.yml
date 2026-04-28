@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: gatekeeper-redis
+    ports:
+      - "6379:6379"
+
+  example-app:
+    build:
+      context: .
+      dockerfile: examples/express-app/Dockerfile
+    container_name: gatekeeper-example
+    depends_on:
+      - redis
+    environment:
+      - PORT=3000
+      - GATEKEEPER_CONFIG=/app/config/gatekeeper.config.json
+    ports:
+      - "3000:3000"

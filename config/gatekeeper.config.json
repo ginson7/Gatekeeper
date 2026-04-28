@@ -1,0 +1,57 @@
+{
+  "server": {
+    "authBasePath": "/gatekeeper"
+  },
+  "auth": {
+    "enabled": true,
+    "accessTokenTtlSeconds": 900,
+    "refreshTokenTtlSeconds": 604800,
+    "jwtSecret": "change-me-in-production",
+    "refreshSecret": "change-me-refresh-secret",
+    "defaultRole": "user"
+  },
+  "rateLimit": {
+    "enabled": true,
+    "failOpen": true,
+    "windowSeconds": 60,
+    "limits": {
+      "free": 100,
+      "premium": 1000,
+      "admin": 2000
+    },
+    "fallbackLimit": 50
+  },
+  "redis": {
+    "url": "redis://localhost:6379"
+  },
+  "plugins": {
+    "directory": "./plugins",
+    "registered": [
+      "sampleValidator.js"
+    ]
+  },
+  "routes": {
+    "/api/admin": {
+      "auth": true,
+      "role": [
+        "admin"
+      ]
+    },
+    "/api/premium": {
+      "auth": true,
+      "role": [
+        "premium",
+        "admin"
+      ]
+    },
+    "/api/orders": {
+      "auth": true,
+      "role": [
+        "user",
+        "premium",
+        "admin"
+      ],
+      "validator": "sampleValidator.js"
+    }
+  }
+}

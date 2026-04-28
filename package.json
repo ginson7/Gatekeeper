@@ -1,0 +1,32 @@
+{
+  "name": "gatekeeper-core",
+  "version": "1.0.0",
+  "description": "Pluggable API gateway SDK + CLI for Node.js backends.",
+  "main": "core/index.js",
+  "bin": {
+    "gatekeeper": "cli/index.js"
+  },
+  "type": "commonjs",
+  "scripts": {
+    "start:example": "node examples/express-app/server.js",
+    "load:test": "node tests/load/loadTest.js",
+    "lint": "node -e \"console.log('No lint config yet')\""
+  },
+  "keywords": [
+    "api-gateway",
+    "auth",
+    "rbac",
+    "rate-limiter",
+    "middleware",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "redis": "^4.7.0",
+    "uuid": "^11.0.5"
+  }
+}
